@@ -1,0 +1,492 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Une lettre pour toi</title>
+<meta name="claude:search" content="Une lettre d'amour numérique en français, façon visual novel avec pétales de sakura. On ouvre une enveloppe, on lit la lettre dans une boîte de dialogue, puis vient une question.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
+<style>
+/* crépuscule d'anime, sakura, boîte de dialogue en parchemin */
+:root{--nuit:#1d1140;--mauve:#6a2c70;--couchant:#d9667b;--sakura:#ffc4d6;--papier:#fbe6d4;--encre:#5c1430;--or:#b8893c;--cire:#b0133a;--blanc:#fff6f8;color-scheme:dark}
+html{background:var(--nuit)}
+/* pas de sélection bleue ni de menu « Copier » quand on appuie plusieurs fois */
+*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+input{-webkit-user-select:text;user-select:text}
+body{margin:0;min-height:100vh;background:linear-gradient(#1d1140,#6a2c70 60%,#d9667b) fixed #1d1140;color:var(--blanc);font:500 1rem/1.5 "M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:hidden}
+#arbres{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;text-shadow:0 2px 8px #1d1140,0 0 4px #1d1140;min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding-block:32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{width:min(480px,100%);display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;animation:entre .9s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes entre{from{opacity:0;transform:translateY(60px) scale(.85)}}
+h2{margin:0;font:700 2.3rem/1.1 Caveat,cursive}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blanc);outline-offset:4px}
+.btn{background:var(--cire);color:var(--blanc);border:2px solid var(--sakura);border-radius:99px;padding:12px 28px;font-weight:800;font-size:1.05rem;animation:bat 1.4s ease-in-out infinite}
+@keyframes bat{15%,45%{transform:scale(1.08)}30%{transform:scale(1)}}
+
+#env{position:relative;width:min(320px,100%);aspect-ratio:3/2;border:0;padding:0;background:#d98d9c;border-radius:8px;perspective:900px;box-shadow:0 25px 50px #0007;animation:arrive 1.6s cubic-bezier(.2,1.4,.4,1) both,flotte 3s ease-in-out 1.6s infinite}
+@keyframes arrive{from{transform:translateY(-80vh) rotate(-540deg) scale(.2)}}
+@keyframes flotte{50%{transform:translateY(-16px) rotate(2deg)}}
+.poche,.rabat{position:absolute;top:0;right:0;bottom:0;left:0;display:block}
+.poche{background:#e9a9b4;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:8px;z-index:2}
+.rabat{background:#f2c0c8;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .7s,z-index 0s .35s;z-index:3}
+.sceau{position:absolute;left:50%;top:60%;width:64px;height:64px;margin:-32px;border-radius:50%;background:var(--cire);display:grid;place-items:center;z-index:4;font-size:2rem;color:var(--sakura);animation:bat 1.1s ease-in-out infinite}
+.ouvre .rabat{transform:rotateX(180deg);z-index:1}
+.ouvre .sceau{display:none}
+
+#boite{text-shadow:none;position:relative;width:100%;min-height:240px;box-sizing:border-box;margin-top:30px;padding:40px 26px 44px;text-align:left;color:var(--encre);border:0;border-radius:16px;background:radial-gradient(circle at 15% 10%,#fff6e4,transparent 50%),var(--papier);box-shadow:inset 0 0 40px #a0522d55,0 20px 50px #0007;font:500 1.7rem/1.4 Caveat,cursive}
+#boite::before{content:"";position:absolute;top:10px;right:10px;bottom:10px;left:10px;border:3px double var(--or);border-radius:10px;pointer-events:none}
+#nom{position:absolute;top:-18px;left:20px;background:var(--cire);color:var(--blanc);border:2px solid var(--sakura);border-radius:10px;padding:2px 18px;font:800 1rem "M PLUS Rounded 1c",sans-serif}
+#suivant{position:absolute;right:26px;bottom:18px;color:var(--cire);animation:rebond .8s ease-in-out infinite alternate}
+@keyframes rebond{to{transform:translateY(6px)}}
+
+
+.choix{display:flex;flex-direction:column;gap:14px;width:min(300px,100%)}
+.kanji{font-size:clamp(3rem,18vw,5rem);font-weight:800;color:var(--sakura);text-shadow:0 0 25px var(--cire);animation:bat 1.2s ease-in-out infinite}
+
+.petale{position:fixed;top:-20px;width:11px;height:15px;background:var(--sakura);border-radius:80% 0 80% 0;pointer-events:none;animation:tombe 7s linear forwards}
+@keyframes tombe{to{transform:translate(var(--x),110vh) rotate(600deg)}}
+.eclat{position:fixed;left:50%;top:50%;margin:-10px 0 0 -8px;pointer-events:none;color:var(--sakura);z-index:5;animation:eclate 1.6s cubic-bezier(.1,.7,.3,1) forwards}
+@keyframes eclate{to{opacity:0;transform:translate(var(--x),var(--y)) rotate(200deg) scale(2)}}
+/* texte toujours sur cadre foncé */
+h2,section>p,#fin>p{margin:0;background:#160c35e6;color:#fff;border:2px solid #ffc4d6;border-radius:18px;padding:8px 18px;text-shadow:none}
+.btn{text-shadow:none;box-shadow:0 6px 18px #0008}
+#fin{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+.compteur{width:100%;box-sizing:border-box;background:#160c35ee;border:2px solid #ffc4d6;border-radius:20px;padding:18px 12px;box-shadow:0 0 35px #ff8fb677}
+.compteur p{margin:0}
+.temps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.temps span{background:#ffffff14;border-radius:12px;padding:8px 2px;font-size:.8rem;color:#ffc4d6}
+.temps b{display:block;font-size:1.8rem;color:#fff;font-variant-numeric:tabular-nums}
+.infini{font:700 2rem Caveat,cursive;color:#ffc4d6;animation:bat 1.4s ease-in-out infinite}
+#non{animation:none;transition:transform .2s;position:relative;z-index:6}
+#lanterne{width:130px;height:160px;display:grid;place-items:center;padding:10px;box-sizing:border-box;border-radius:45% 45% 25% 25%;background:linear-gradient(#ff9a4d,#ffd98a);color:#5c1430;font:700 1.3rem/1.1 Caveat,cursive;text-shadow:none;overflow:hidden;overflow-wrap:anywhere;box-shadow:0 0 45px #ffb45c;animation:flotte 3s ease-in-out infinite}
+#lanterne.part{animation:envole 6s ease-in forwards}
+@keyframes envole{to{transform:translateY(-100vh) scale(.35);opacity:.2}}
+#voeu{width:min(320px,100%);box-sizing:border-box;padding:12px 16px;border-radius:99px;border:2px solid #ffc4d6;background:#160c35;color:#fff;font:inherit;text-align:center}
+#secret{position:fixed;top:0;right:0;bottom:0;left:0;z-index:8;background:#0b0620cc;display:grid;place-items:center;padding:24px;text-align:center}
+#secret>div{max-width:340px;background:#160c35;border:2px solid #ffc4d6;border-radius:20px;padding:24px;box-shadow:0 0 40px #fff3c488}
+#secret h3{margin:0;font:700 2rem Caveat,cursive}
+#fil{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none}
+#fil svg{width:100%;height:100%}
+#fil path{fill:none;stroke:#ff1f4b;stroke-width:4;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 6px #ff1f4b)}
+#fil{clip-path:inset(0 0 100% 0);transition:clip-path 2.5s ease-in-out,opacity 2s}
+#fil.efface{opacity:0}
+#orage{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;background:#14203eaa;animation:couvre 1.5s ease both}
+@keyframes couvre{from{opacity:0}}
+#orage.eclaircie{animation:eclaircie 4s ease both}
+@keyframes eclaircie{40%{opacity:.7;background:#ffd98a66}100%{opacity:0;background:#ffd98a00}}
+.goutte{position:fixed;top:-60px;width:2px;height:34px;background:linear-gradient(transparent,#bfe0ff);pointer-events:none;transform:rotate(12deg);animation:chute .7s linear both}
+@keyframes chute{to{translate:-30px 120vh}}
+#carte-vue{position:fixed;top:0;right:0;bottom:0;left:0;z-index:8;background:#0b0620f2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center}
+#carte-vue img{max-width:100%;max-height:70vh;border-radius:16px;box-shadow:0 0 35px #ff8fb677;-webkit-touch-callout:default}
+#carte-vue p{margin:0;font-size:.9rem}
+#carte-vue .btn{animation:none;padding:10px 20px}
+.leger *{text-shadow:none!important;box-shadow:none!important;filter:none!important}
+.coupon{width:min(320px,100%);min-height:76px;padding:12px 18px;border:3px dashed #b8893c;border-radius:14px;background:#fbe6d4;color:#5c1430;font:700 1.5rem/1.2 Caveat,cursive;text-shadow:none}
+.coupon small{display:block;margin-top:8px;border-top:1px solid #b8893c;padding-top:6px;font:500 .72rem/1.35 "M PLUS Rounded 1c",sans-serif}
+.coupon.ouvert{animation:entre .6s both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<canvas id="arbres" aria-hidden="true"></canvas>
+<main>
+  <section id="s-env">
+    <h2>Tu as reçu une lettre</h2>
+    <button id="env" type="button" aria-label="Ouvrir la lettre"><span class="rabat"></span><span class="poche"></span><span class="sceau">♥</span></button>
+    <p>Touche le cœur</p>
+  </section>
+
+  <section id="s-lettre" hidden>
+    <button id="boite" type="button">
+      <span id="nom">Valentin</span>
+      <span id="texte" aria-live="polite"></span>
+      <span id="suivant" hidden>▼</span>
+    </button>
+    <div class="choix" id="reponses" hidden></div>
+  </section>
+
+  <section id="s-quiz" hidden>
+    <h2 id="quiz-q"></h2>
+    <p id="quiz-avis" role="status"></p>
+    <div class="choix" id="quiz-r"></div>
+  </section>
+
+  <section id="s-coupons" hidden>
+    <h2>Tes cadeaux</h2>
+    <p>Touche pour les ouvrir</p>
+    <button class="coupon" type="button" data-lot="Bon pour 1 gros câlin">🎁</button>
+    <button class="coupon" type="button" data-lot="Bon pour 1 appel, impossible à refuser, où que je sois">🎁</button>
+    <button class="coupon" type="button" data-lot="Bon pour ce que tu veux*" data-clause="*Contrat : dans la limite du raisonnable. Le signataire Valentin se réserve le droit de négocier. Offre non remboursable, non échangeable, valable à vie.">🎁</button>
+    <p>À réclamer quand on se voit</p>
+    <button class="btn" id="vers-question" type="button" hidden>Dernière question</button>
+  </section>
+
+  <section id="s-voeu" hidden>
+    <h2>Fais un vœu</h2>
+    <div id="lanterne"><span id="lanterne-texte"></span></div>
+    <input id="voeu" type="text" maxlength="60" placeholder="Écris ton vœu ici" aria-label="Ton vœu" autocomplete="off">
+    <button class="btn" id="envol" type="button">Envoyer au ciel</button>
+  </section>
+
+  <section id="s-question" hidden>
+    <h2 id="question">Admets que tu ronfles ?</h2>
+    <div class="choix" id="choix"><button class="btn" type="button">Oui</button><button class="btn" id="non" type="button">Non</button></div>
+    <div id="fin" hidden><div class="kanji" lang="ja">大好き</div><p>Daisuki. Je t'aime beaucoup.</p>
+      <div class="compteur">
+        <p>Nous depuis</p>
+        <div class="temps" role="timer"><span><b id="j">0</b>jours</span><span><b id="h">00</b>heures</span><span><b id="m">00</b>min</span><span><b id="sec">00</b>sec</span></div>
+        <p class="infini">jusqu'à ∞</p>
+      </div>
+      <button class="btn" id="voir-carte" type="button">Appuie ici</button></div>
+  </section>
+</main>
+<div id="carte-vue" hidden>
+  <img id="image-carte" alt="Carte souvenir avec le temps passé ensemble, les secrets trouvés, les réponses et le vœu">
+  <p id="aide"></p>
+  <div><button class="btn" id="enregistrer" type="button">Enregistrer l'image</button> <button class="btn" id="fermer-carte" type="button">Fermer</button></div>
+</div>
+<div id="secret" hidden><div>
+  <h3>Secret trouvé ♥</h3>
+  <div id="mot"><p>« <b lang="ja">好き</b>… <b>Suki.</b> »</p>
+  <p>« <b lang="ja">月</b>… Tsuki ? La lune ? »</p>
+  <p>Moi, je le dis assez fort pour que tu ne confondes pas : je t'aime.</p></div>
+  <button class="btn" id="fermer" type="button">Fermer</button>
+</div></div>
+
+<script>
+/* Les phrases de la lettre : à remplacer par tes mots */
+const phrases=[
+  "Ma belle…",
+  "J'ai fait ça parce que j'avais envie de faire plus que simplement t'écrire un message.",
+  "Je voulais que tu sois heureuse et que tu rigoles aussi, j'avais envie que ce soit personnel.",
+  "La distance m'empêche de faire beaucoup de choses,",
+  "alors cela me permet de te témoigner mon amour d'une façon plus recherchée que simplement un message.",
+  "J'aime quand tu es gênée, j'aime les petits silences de quelques secondes après un compliment.",
+  "J'aimerais pouvoir te prendre dans mes bras et te câliner.",
+  "Je te promets de venir le plus vite possible."
+];
+const $=id=>document.getElementById(id);
+const calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const montre=id=>{document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==id);scrollTo(0,0)};
+
+let leger=(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4;
+const allege=()=>{leger=true;document.documentElement.classList.add('leger')};
+if(leger)allege();
+let images=0,depart;
+requestAnimationFrame(function mesure(t){
+  if(!depart)depart=t;
+  if(t-depart<2000){images++;return requestAnimationFrame(mesure)}
+  if(!document.hidden&&images<70)allege();
+});
+function lance(classe,texte,style,duree){
+  /* rien en arrière-plan, et un effet sur trois seulement en mode léger */
+  if(document.hidden||leger&&Math.random()<.66)return;
+  const e=document.createElement('i');e.className=classe;e.textContent=texte;e.setAttribute('aria-hidden','true');
+  for(const k in style)e.style.setProperty(k,style[k]);
+  document.body.appendChild(e);setTimeout(()=>e.remove(),duree);
+}
+function eclat(){
+  if(calme)return;
+  for(let i=0;i<45;i++){
+    const a=Math.random()*6.28,d=100+Math.random()*320;
+    lance('eclat','♥',{'--x':Math.cos(a)*d+'px','--y':Math.sin(a)*d+'px','font-size':14+Math.random()*24+'px'},1700);
+  }
+}
+if(!calme)setInterval(()=>document.querySelector('#orage:not(.eclaircie)')||lance('petale','',{left:Math.random()*100+'vw','--x':(Math.random()*240-120)+'px'},7000),260);
+
+/* Le dialogue : une question, ses réponses, puis ta réaction à chaque réponse */
+const dialogue=[
+  {q:"As-tu hâte de me voir ?",r:[["Oui","Moi, j'ai hâte de te voir."],["Non","Hum, je devrais sûrement pas venir alors… 🙂‍↔️"]]}
+];
+/* Le fil rouge et la pluie
+   commencent avec la lettre. Le fil avance à chaque phrase, la pluie s'arrête
+   après les questions, avec une explosion de cœurs. */
+let averse,faites=0;
+function debutFilms(){
+  const d=document.createElement('div');d.id='fil';d.setAttribute('aria-hidden','true');
+  d.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M-5 12C40 2 95 18 70 26S0 22 8 50s20 34 52 30 30 6 50 14"/></svg>';
+  document.querySelectorAll('.petale').forEach(e=>e.remove());
+  const ciel=document.createElement('div');ciel.id='orage';
+  document.querySelector('main').before(ciel,d);
+  if(!calme)averse=setInterval(()=>{for(let i=0;i<4;i++)lance('goutte','',{left:Math.random()*110+'vw','animation-delay':Math.random()*.1+'s'},1000)},90);
+}
+function avanceFil(){
+  const total=phrases.length+dialogue.length;
+  faites=Math.min(total,faites+1);
+  const d=$('fil');if(d)d.style.clipPath=`inset(0 0 ${100-100*faites/total}% 0)`;
+}
+function arretPluie(){
+  clearInterval(averse);
+  const ciel=$('orage');if(!ciel||ciel.classList.contains('eclaircie'))return;
+  ciel.classList.add('eclaircie');setTimeout(()=>ciel.remove(),4000);
+}
+function finFilms(){
+  arretPluie();
+  setTimeout(()=>{const d=$('fil');if(d)d.classList.add('efface')},4000);
+}
+
+let passer=null,essaisNon=0,dernierEssai=0;
+const reponsesDonnees=[],trouves=new Set();
+let file=phrases.map(t=>({t,nom:"Valentin"})),pret=false,courant;
+dialogue.forEach(d=>file.push({t:d.q,nom:"Valentin",reponses:d.r}));
+
+function ecrit(){
+  courant=file.shift();
+  const phrase=courant.t;let i=0;pret=false;$('suivant').hidden=$('reponses').hidden=true;
+  $('nom').textContent=courant.nom;
+  if(courant.nom==="Valentin"&&(phrases.includes(phrase)||dialogue.some(d=>d.q===phrase)))avanceFil();
+  const fini=()=>setTimeout(()=>{
+    if(!courant.reponses){pret=true;$('suivant').hidden=false;return}
+    $('reponses').replaceChildren(...courant.reponses.map(([choix,reaction])=>{
+      const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=choix;
+      b.onclick=()=>{reponsesDonnees.push(choix);file.unshift({t:choix,nom:"Ma belle"},{t:reaction,nom:"Valentin"});ecrit()};
+      return b;
+    }));
+    $('reponses').hidden=false;
+  },900);
+  if(calme){$('texte').textContent=phrase;return fini()}
+  let frappe;
+  /* un appui pendant l'écriture affiche toute la phrase */
+  passer=()=>{clearTimeout(frappe);passer=null;$('texte').textContent=phrase;fini()};
+  (function lettre(){
+    $('texte').textContent=phrase.slice(0,++i);
+    if(i<phrase.length)frappe=setTimeout(lettre,55);else{passer=null;fini()}
+  })();
+}
+$('env').onclick=()=>{
+  if($('env').classList.contains('ouvre'))return;
+  $('env').classList.add('ouvre');eclat();
+  setTimeout(()=>{montre('s-lettre');debutFilms();ecrit()},1300);
+};
+$('boite').onclick=()=>{
+  if(passer)return passer();
+  if(!pret)return;
+  if(file.length)return ecrit();
+  finFilms();
+  pret=false;montre('s-quiz');poseQuiz();eclat();
+};
+
+/* Compteur depuis le 16 novembre 2026 à 22h00, heure de Paris */
+const debut=Date.parse('2026-11-16T22:00:00+01:00');
+function compte(){
+  const t=Math.max(0,Math.floor((Date.now()-debut)/1000));
+  $('j').textContent=Math.floor(t/86400);
+  $('h').textContent=String(Math.floor(t/3600)%24).padStart(2,'0');
+  $('m').textContent=String(Math.floor(t/60)%60).padStart(2,'0');
+  $('sec').textContent=String(t%60).padStart(2,'0');
+}
+compte();setInterval(compte,1000);
+
+document.querySelectorAll('#choix button:not(#non)').forEach(b=>b.onclick=()=>{
+  $('choix').hidden=$('question').hidden=true;$('fin').hidden=false;
+  eclat();montre('s-voeu');
+});
+
+/* Le bouton « Non » s'enfuit */
+const non=$('non');
+function fuit(e){
+  if(e)e.preventDefault();
+  if(Date.now()-dernierEssai>600){
+    essaisNon++;dernierEssai=Date.now();
+  }
+  const r=non.getBoundingClientRect(),m=new DOMMatrix(getComputedStyle(non).transform==='none'?undefined:getComputedStyle(non).transform);
+  const bx=r.left-m.m41,by=r.top-m.m42;
+  const o=document.querySelector('#choix button:not(#non)').getBoundingClientRect();
+  let x,y,i=0;
+  do{x=16+Math.random()*(innerWidth-r.width-32);y=60+Math.random()*(innerHeight-r.height-140)}
+  /* jamais sur le « Oui », avec une marge pour le doigt */
+  while(++i<300&&(Math.hypot(x-r.left,y-r.top)<130||(x<o.right+40&&x+r.width>o.left-40&&y<o.bottom+40&&y+r.height>o.top-40)));
+  non.style.transform=`translate(${x-bx}px,${y-by}px)`;
+}
+['pointerenter','pointerdown','click'].forEach(t=>non.addEventListener(t,fuit));
+
+/* La lanterne emporte le vœu */
+$('envol').onclick=()=>{
+  $('envol').disabled=true;
+  $('lanterne-texte').textContent=$('voeu').value.trim()||'♥';
+  $('lanterne').classList.add('part');$('voeu').hidden=$('envol').hidden=true;
+  setTimeout(()=>{montre('s-question');$('fil')?.classList.remove('efface');eclat()},calme?1500:6000);
+};
+
+/* Secrets cachés : 3 appuis sur la lune, le fil rouge, la pluie ou les cerisiers */
+const secrets={
+  lune:$('mot').innerHTML,
+  fil:"<p>« <b lang=\"ja\">君の名前は？</b> »</p><p><i>Kimi no namae wa?</i><br>« Comment tu t’appelles ? »</p><p>Même sans me souvenir de ton nom, je te chercherais.</p>",
+  pluie:"<p>« <b lang=\"ja\">青空よりも、俺は陽菜がいい</b> »</p><p><i>Aozora yori mo, ore wa Hina ga ii.</i><br>« Plus que le ciel bleu, c’est Hina que je veux. »</p><p>Et moi, même sous la pluie, c’est toi que je veux.</p>",
+  cerisier:"<p>« <b lang=\"ja\">君の膵臓をたべたい</b> »</p><p><i>Kimi no suizō wo tabetai.</i><br>« Je veux manger ton pancréas. »</p><p>Parmi toutes les rencontres possibles, je t’ai choisie.</p>"
+};
+const touches={};
+function surLeFil(x,y){
+  const p=document.querySelector('#fil:not(.efface) path');if(!p)return false;
+  const long=p.getTotalLength(),vu=faites/(phrases.length+dialogue.length)*100;
+  for(let i=0;i<=200;i++){
+    const q=p.getPointAtLength(long*i/200);
+    if(q.y<=vu&&Math.hypot(x-q.x*innerWidth/100,y-q.y*innerHeight/100)<26)return true;
+  }
+  return false;
+}
+addEventListener('click',e=>{
+  if(e.target.closest('button,input,#secret,#carte-vue'))return;
+  const x=e.clientX,y=e.clientY,L=innerWidth,H=innerHeight;
+  let quoi;
+  if(surLeFil(x,y))quoi='fil';
+  else if(document.querySelector('#orage:not(.eclaircie)'))quoi='pluie';
+  else if(Math.hypot(x-L*.72,y-H*.17)<Math.min(L,H)*.16)quoi='lune';
+  else if([[.1,.3],[.66,.41],[.3,.5]].some(([a,b])=>Math.hypot(x-L*a,y-H*b)<Math.min(L,H)*.13))quoi='pluie';
+  else if((x<L*.3||x>L*.7)&&y>H*.73||x<L*.3&&y<H*.14)quoi='cerisier';
+  else return;
+  touches[quoi]=(touches[quoi]||0)+1;
+  if(touches[quoi]<3){lance('eclat','♥',{left:x+'px',top:y+'px','--x':'0px','--y':'-60px'},900);return}
+  touches[quoi]=0;trouves.add(quoi);if(quoi==='pluie')trouvePluie=true;$('mot').innerHTML=secrets[quoi];$('secret').hidden=false;eclat();
+});
+let trouvePluie=false;
+$('fermer').onclick=()=>{$('secret').hidden=true;if(trouvePluie){trouvePluie=false;arretPluie()}};
+
+/* La carte souvenir : un résumé en image qu'elle peut garder */
+function dessineCarte(){
+  const c=document.createElement('canvas');c.width=1080;c.height=1920;
+  const x=c.getContext('2d');
+  const q=x.createLinearGradient(0,0,0,1920);
+  ['#1b1f6b','#5b3fa8','#d66bb0','#ffa48c'].forEach((k,i)=>q.addColorStop(i/3,k));
+  x.fillStyle=q;x.fillRect(0,0,1080,1920);
+  const rond=(px,py,r,k)=>{x.fillStyle=k;x.beginPath();x.arc(px,py,r,0,6.3);x.fill()};
+  let g=11;const alea=()=>(g=(g*16807)%2147483647)/2147483647;
+  for(let i=0;i<90;i++)rond(alea()*1080,alea()*700,alea()*3,'#fff');
+  rond(890,190,110,'#fff6d5');
+  for(const [bx,by] of [[60,90],[1030,1830],[60,1850]])for(let i=0;i<220;i++)
+    rond(bx+(alea()-.5)*330,by+(alea()-.5)*220,6+alea()*13,['#ffc4d6','#ff8fb6','#ffe8f0','#f2679a'][i%4]);
+  x.textAlign='center';
+  const txt=(t,y,taille,k='#fff',police='"M PLUS Rounded 1c", sans-serif',gras=800)=>{x.fillStyle=k;x.font=`${gras} ${taille}px ${police}`;x.fillText(t,540,y,900)};
+  const cadre=(y,h)=>{x.fillStyle='#160c35e6';x.strokeStyle='#ffc4d6';x.lineWidth=4;x.beginPath();x.moveTo(100,y);
+    x.arcTo(1020,y,1020,y+h,40);x.arcTo(1020,y+h,60,y+h,40);x.arcTo(60,y+h,60,y,40);x.arcTo(60,y,1020,y,40);
+    x.closePath();x.fill();x.stroke()};
+  txt('大好き',350,180,'#ffc4d6');
+  const t=Math.max(0,Math.floor((Date.now()-debut)/1000));
+  cadre(470,330);
+  txt('Nous depuis',550,44,'#ffc4d6');
+  txt(`${Math.floor(t/86400)} jours`,665,110);
+  txt("jusqu'à ∞",750,48);
+  cadre(840,240);
+  txt(`Secrets trouvés : ${trouves.size} / 4`,920,46);
+  txt(`Tentatives sur « Non » : ${essaisNon}`,990,46);
+  txt(essaisNon?'(aucune n\'a réussi)':'(tu n\'as même pas hésité)',1045,34,'#ffc4d6');
+  cadre(1120,420);
+  txt('As-tu hâte de me voir ?',1250,48,'#ffc4d6');
+  txt(reponsesDonnees[0]||'…',1390,100);
+  cadre(1580,230);
+  txt('Ton vœu',1655,44,'#ffc4d6');
+  const mots=($('voeu').value.trim()||'♥').split(' ');const lignes=[''];
+  x.font='700 58px Caveat, cursive';
+  for(const m of mots){const n=lignes.length-1,essai=(lignes[n]+' '+m).trim();if(x.measureText(essai).width>860&&lignes[n])lignes.push(m);else lignes[n]=essai}
+  lignes.slice(0,2).forEach((l,i)=>txt(l,1730+i*55,58,'#fff','Caveat, cursive',700));
+  return c;
+}
+let toile,telechargement=null;
+window.claude?.use?.('downloads').then(d=>{telechargement=d});
+$('voir-carte').onclick=async()=>{
+  /* la carte se dessine même si les polices n'arrivent pas */
+  await Promise.race([document.fonts&&document.fonts.ready,new Promise(r=>setTimeout(r,1500))]);
+  toile=dessineCarte();
+  $('image-carte').src=toile.toDataURL('image/png');
+  $('enregistrer').hidden=!telechargement;
+  $('aide').textContent=telechargement?'Ou appuie longuement sur l\'image pour la garder.':'Appuie longuement sur l\'image pour la garder, ou fais une capture d\'écran.';
+  $('carte-vue').hidden=false;
+};
+$('enregistrer').onclick=()=>toile.toBlob(async blob=>{
+  try{await telechargement.save({filename:'notre-souvenir.png',data:blob})}
+  catch(e){$('aide').textContent='Pas enregistrée. Appuie longuement sur l\'image, ou fais une capture d\'écran.'}
+});
+$('fermer-carte').onclick=()=>$('carte-vue').hidden=true;
+
+/* ===== Les mini-jeux ===== */
+const quiz=[
+  {q:"Qui ronfle ?",r:["Moi","Toi"],bon:0,rate:"Moi ? Jamais. Réfléchis encore."},
+  {q:"Qu'est-ce que j'aime chez toi ?",r:["Quand tu as raison","Quand tu es gênée"],bon:1,rate:"Bien essayé. Relis ma lettre."},
+  {q:"Quelle est la chose que je souhaite le plus ?",r:["Que tu arrêtes de ronfler","Te prendre dans mes bras"],bon:1,rate:"Alors ça… même en rêve tu continuerais. Retente."}
+];
+let numero=0;
+function poseQuiz(){
+  const d=quiz[numero];
+  $('quiz-q').textContent=d.q;$('quiz-avis').textContent=`Question ${numero+1} sur ${quiz.length}`;
+  $('quiz-r').replaceChildren(...d.r.map((t,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=t;
+    b.onclick=()=>{
+      if(i!==d.bon){$('quiz-avis').textContent=d.rate;return}
+      eclat();
+      if(++numero<quiz.length)return poseQuiz();
+      montre('s-coupons');
+    };
+    return b;
+  }));
+}
+
+/* Les coupons à garder */
+const gagnes=new Set();
+document.querySelectorAll('.coupon').forEach(c=>c.onclick=()=>{
+  c.textContent=c.dataset.lot;
+  if(c.dataset.clause){const n=document.createElement('small');n.textContent=c.dataset.clause;c.appendChild(n)}c.classList.add('ouvert');gagnes.add(c);eclat();
+  if(gagnes.size===3)$('vers-question').hidden=false;
+});
+$('vers-question').onclick=()=>{montre('s-question');eclat()};
+
+function arbres(){
+  const c=$('arbres'),x=c.getContext('2d'),L=innerWidth,H=innerHeight,d=devicePixelRatio||1;
+  c.width=L*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+  let g=7;const alea=()=>(g=(g*16807)%2147483647)/2147483647;
+  const rond=(px,py,r,col)=>{x.fillStyle=col;x.beginPath();x.arc(px,py,r,0,6.3);x.fill()};
+  const forme=(pts,col)=>{x.fillStyle=col;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));x.fill()};
+  const degrade=(y0,y1,cols)=>{const q=x.createLinearGradient(0,y0,0,y1);cols.forEach((k,i)=>q.addColorStop(i/(cols.length-1),k));return q};
+  const eau=H*.72,U=Math.min(L,H);
+  // ciel
+  x.fillStyle=degrade(0,eau,['#1b1f6b','#5b3fa8','#d66bb0','#ffa48c','#ffd9a0']);x.fillRect(0,0,L,H);
+  for(let i=0;i<90;i++)rond(alea()*L,alea()*H*.35,alea()*1.6,'#fff');
+  // grande lune
+  const lx=L*.72,ly=H*.17,lr=U*.14;
+  const h=x.createRadialGradient(lx,ly,lr*.8,lx,ly,lr*2.6);h.addColorStop(0,'#fff3c4aa');h.addColorStop(1,'#fff3c400');
+  rond(lx,ly,lr*2.6,h);rond(lx,ly,lr,'#fff6d5');
+  for(const [a,b,r] of [[-.3,-.2,.18],[.35,.25,.13],[-.1,.45,.09]])rond(lx+a*lr,ly+b*lr,r*lr,'#f3dfae');
+  // nuages
+  const nuage=(px,py,t,col)=>{for(const [a,b,r] of [[0,0,1],[1,-.45,1.25],[2.2,-.1,1],[3.1,.15,.65],[-.9,.2,.65]])rond(px+a*t,py+b*t,r*t,col)};
+  nuage(L*.08,H*.3,U*.05,'#ffb6d0cc');nuage(L*.6,H*.42,U*.065,'#ffcbbdcc');nuage(L*.25,H*.5,U*.04,'#ffe0c4bb');
+  // montagne enneigée
+  const mx=L*.45,my=H*.46,ml=Math.max(L*.55,H*.35);
+  forme([[mx-ml,eau],[mx-ml*.12,my],[mx+ml*.12,my],[mx+ml,eau]],degrade(my,eau,['#4a3a8c','#9a5fa6']));
+  const n=(eau-my)*.3,k=ml*(.12+.88*.3);
+  forme([[mx-ml*.12,my],[mx+ml*.12,my],[mx+k,my+n],[mx+k*.55,my+n*.7],[mx+k*.2,my+n*1.15],[mx-k*.2,my+n*.75],[mx-k*.55,my+n*1.1],[mx-k,my+n]],'#fff2f6');
+  // collines
+  const colline=(base,amp,col)=>{const pts=[[0,eau]];for(let i=0;i<=20;i++)pts.push([L*i/20,base-Math.abs(Math.sin(i*.9+amp))*amp]);pts.push([L,eau]);forme(pts,col)};
+  colline(eau-8,H*.05,'#6d3f86');colline(eau,H*.025,'#4b2a66');
+  // lac et reflets
+  x.fillStyle=degrade(eau,H,['#f09ab0','#7a4a9c','#241650']);x.fillRect(0,eau,L,H-eau);
+  for(let i=0;i<80;i++){const y=eau+alea()*(H-eau),w=10+alea()*50;x.fillStyle=i%3?'#ffffff33':'#fff3c466';x.fillRect((i%2?lx-w/2+(alea()-.5)*lr*2:alea()*L),y,w,2)}
+  // torii
+  const tx=L*.5,tb=eau+(H-eau)*.45,th=U*.24,tl=th*.95;
+  const ile=(rx,ry,col)=>{x.fillStyle=col;x.beginPath();x.ellipse(tx,tb+th*.09,rx,ry,0,0,6.3);x.fill()};
+  ile(tl*1.12,th*.2,'#5a4468');ile(tl,th*.15,'#3f6b4a');ile(tl*.6,th*.08,'#5c8f5a');
+  for(let i=0;i<26;i++)rond(tx+(alea()-.5)*tl*1.8,tb+th*(.06+alea()*.08),th*.012,i%2?'#ffc4d6':'#ff8fb6');
+  x.fillStyle='#d8324a';
+  for(const s of [-1,1])x.fillRect(tx+s*tl*.32-th*.035,tb-th,th*.07,th);
+  x.fillRect(tx-tl*.42,tb-th*.72,tl*.84,th*.07);x.fillRect(tx-th*.025,tb-th*.9,th*.05,th*.2);
+  forme([[tx-tl*.6,tb-th*1.04],[tx,tb-th*.98],[tx+tl*.6,tb-th*1.04],[tx+tl*.53,tb-th*.9],[tx-tl*.53,tb-th*.9]],'#e8455a');
+  forme([[tx-tl*.63,tb-th*1.09],[tx,tb-th*1.02],[tx+tl*.63,tb-th*1.09],[tx+tl*.6,tb-th*1.03],[tx,tb-th*.97],[tx-tl*.6,tb-th*1.03]],'#2b0f30');
+  // cerisiers
+  const fleurs=(px,py,r)=>{for(let i=0;i<30;i++){const a=alea()*6.28,q=Math.sqrt(alea())*r;rond(px+Math.cos(a)*q,py+Math.sin(a)*q*.75,r*(.09+alea()*.12),['#ffc4d6','#ff8fb6','#ffe8f0','#f2679a'][i%4])}};
+  const branche=(px,py,long,angle,ep,n)=>{
+    const fx=px+Math.cos(angle)*long,fy=py+Math.sin(angle)*long;
+    x.strokeStyle='#2b0f22';x.lineWidth=ep;x.lineCap='round';x.beginPath();x.moveTo(px,py);
+    x.quadraticCurveTo((px+fx)/2+(alea()-.5)*long*.35,(py+fy)/2,fx,fy);x.stroke();
+    if(n<3)fleurs(fx,fy,long*.65);
+    if(n>0)for(const e of [-.55,.45])branche(fx,fy,long*(.72+alea()*.1),angle+e+(alea()-.5)*.3,ep*.62,n-1);
+  };
+  const t=U*.16;
+  branche(-10,H+10,t,-1.6,t*.22,5);
+  branche(L+10,H+10,t*.85,-1.55,t*.18,5);
+  branche(-15,H*.02,t*.6,.25,t*.08,4);
+}
+arbres();
+let attenteDecor,taille=[innerWidth,innerHeight];
+addEventListener('resize',()=>{clearTimeout(attenteDecor);attenteDecor=setTimeout(()=>{
+  if(innerWidth===taille[0]&&Math.abs(innerHeight-taille[1])<120)return;
+  taille=[innerWidth,innerHeight];arbres();
+},250)});
+</script>
+
+</body></html>
